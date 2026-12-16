@@ -71,7 +71,7 @@ def test_example_lessons_lay_out_cleanly(example, tmp_path, monkeypatch):
 def test_no_personal_paths_or_secrets_in_repo():
     """Cheap guard; the real leak review is done by a separate reviewer before publishing."""
     pats = [r"/Users/[a-z]", r"/home/[a-z]+/", r"gh[pousr]_[A-Za-z0-9]{20,}", r"sk-[A-Za-z0-9-]{20,}", r"AKIA[0-9A-Z]{16}",
-            r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+", r"BEGIN (RSA|OPENSSH) PRIVATE KEY"]
+            r"[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+", r"BEGIN (RSA|OPENSSH) PRIVATE KEY"]
     files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     if not files:
         files = [str(p.relative_to(ROOT)) for p in ROOT.rglob("*") if p.is_file() and not {".venv", ".git", "__pycache__", ".pytest_cache", ".ruff_cache"} & set(p.parts)]

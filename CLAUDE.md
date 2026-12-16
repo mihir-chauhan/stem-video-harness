@@ -51,6 +51,8 @@ The orchestrating skill is `make-videos`: it runs all of the above for a whole c
 - Don't edit `stemvid/` while authoring lessons. A new kind of drawing = subclass `El` in the lesson file or a
   plugin module (docs/plugins.md). Engine changes come with tests (`pytest -q`, `ruff check .`).
 - Don't publish a video whose `verify.json` is not ok or whose fact-check is not PASS.
+- Commits and PRs carry no co-author trailers, "Generated with" footers or tool attribution of any kind; the
+  author is the repo owner's git identity. `make hooks` installs `.githooks/commit-msg`, which strips them.
 
 ## Repo map
 

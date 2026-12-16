@@ -1,0 +1,9 @@
+#!/bin/sh
+# Keep commit messages free of tool attribution: drop co-author trailers and
+# "Generated with ..." footers that coding assistants append.
+msg="$1"
+tmp="$msg.tmp.$$"
+grep -v -i -E '^[[:space:]]*co-authored-by:|generated with \[?(claude|codex|copilot|cursor)|noreply@anthropic\.com' "$msg" > "$tmp" || true
+# drop trailing blank lines
+awk '{ l[NR] = $0 } END { n = NR; while (n > 0 && l[n] ~ /^[[:space:]]*$/) n--; for (i = 1; i <= n; i++) print l[i] }' "$tmp" > "$msg"
+rm -f "$tmp"

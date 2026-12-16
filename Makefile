@@ -1,9 +1,11 @@
 PY ?= .venv/bin/python
 SV ?= .venv/bin/stemvid
 
-.PHONY: install test lint examples clean
-install:
+.PHONY: install hooks test lint examples clean
+install: hooks
 	python3 -m venv .venv && .venv/bin/pip install -e '.[all,dev]'
+hooks:
+	git config core.hooksPath .githooks
 test:
 	$(PY) -m pytest -q
 lint:
