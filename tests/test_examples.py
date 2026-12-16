@@ -78,7 +78,7 @@ def test_no_personal_paths_or_secrets_in_repo():
     hits = []
     for f in files:
         p = ROOT / f
-        if p.suffix in (".ttf", ".png", ".jpg", ".mp4", ".m4a", ".pdf") or not p.is_file():
+        if p.suffix in (".ttf", ".png", ".jpg", ".gif", ".mp4", ".m4a", ".pdf") or not p.is_file():
             continue
         text = p.read_text(errors="ignore")
         hits += [(f, m.group()) for pat in pats for m in re.finditer(pat, text)]

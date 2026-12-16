@@ -147,12 +147,12 @@ It is a **Claude Code harness around a deterministic renderer**, with a hard lin
 flowchart LR
   M["materials<br/>slides · lectures<br/>notes · URLs"] -->|ingest| W["work/<br/>pages · captions<br/>corpus.md"]
   W --> O["plan-course<br/>outline.yaml"]
-  O --> L["lesson-author × N<br/>lessons/"]
+  O --> L["lesson-author<br/>(× N)<br/>lessons/"]
   S["solvers.py<br/>+ tests"] --> L
   L --> ST["stills<br/>layout lint"]
   ST -->|fix| L
   ST --> R["render<br/>mp4 · captions<br/>chapters"]
-  V["voice: local Kokoro<br/>or lecture audio"] --> R
+  V["voice:<br/>local Kokoro<br/>or lecture audio"] --> R
   R --> VF["verify<br/>asr-check"]
   VF --> RV{"fact-checker<br/>frame-reviewer"}
   RV -->|fix| L
