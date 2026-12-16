@@ -1,0 +1,36 @@
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install
+        run: pip install -e '.[dev]'
+      - name: Lint
+        run: ruff check .
+      - name: Tests
+        run: pytest -q
+      - name: Example end to end (test voice)
+        env:
+          STEMVID_TTS_BACKEND: tone
+        run: |
+          cd examples/binary-search && python make_materials.py && stemvid ingest && stemvid run --strict
+          cd ../ohms-law && python make_materials.py --tts tone && stemvid ingest && stemvid run --strict
+      - uses: actions/upload-artifact@v4
+        if: matrix.python == '3.12'
+        with:
+          name: example-site
+          path: |
+            examples/*/site
+          retention-days: 7

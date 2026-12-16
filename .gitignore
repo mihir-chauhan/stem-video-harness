@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.cache/
+# course material and generated output never go in git (copyright + size)
+**/materials/*
+!**/materials/README.md
+**/work/
+**/out/
+**/site/
+!stemvid/site/
+*.mp4
+*.m4a
+*.wav
+.DS_Store

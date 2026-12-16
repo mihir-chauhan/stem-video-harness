@@ -1,0 +1,16 @@
+# Example course: fully synthetic material (make_materials.py writes it), generated narration.
+course:
+  title: "Example: searching sorted data"
+  short: EX 101
+tts:
+  backend: kokoro        # local and free; `stemvid setup kokoro` once. CI uses STEMVID_TTS_BACKEND=tone
+  voice: af_heart
+render:
+  fps: 10
+pronounce:
+  'a\[mid\]': a of mid
+  '\blo\b': low
+  '\bhi\b': high
+  '//': ' integer-divided by '
+  'log2\(n\)': log base 2 of n
+spell_out: []

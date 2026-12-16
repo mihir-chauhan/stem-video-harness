@@ -1,0 +1,7 @@
+# Example course: a synthetic recorded lecture (make_materials.py writes it). Original-narration mode:
+# the lecture's own audio and captions are kept; the lesson only designs what is on screen, cue by cue.
+course:
+  title: "Example: circuits basics"
+  short: EX 201
+render:
+  fps: 10

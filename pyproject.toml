@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stem-video-harness"
+version = "0.1.0"
+description = "Turn STEM course materials into narrated, first-principles explainer videos (a Claude Code harness + a deterministic Python renderer)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["pillow>=10", "numpy>=1.24", "soundfile>=0.12", "pyyaml>=6"]
+
+[project.optional-dependencies]
+pdf = ["pymupdf>=1.24"]
+kokoro = ["kokoro-onnx>=0.4", "onnxruntime>=1.17"]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8", "ruff>=0.6", "pymupdf>=1.24"]
+all = ["pymupdf>=1.24", "kokoro-onnx>=0.4", "onnxruntime>=1.17", "anthropic>=0.40"]
+
+[project.scripts]
+stemvid = "stemvid.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["stemvid*"]
+
+[tool.setuptools.package-data]
+stemvid = ["fonts/*", "site/*", "prompts/*"]
+
+[tool.ruff]
+line-length = 190
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E741", "E731", "B905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,64 @@
+# A lesson written as a declarative spec (the format `stemvid draft` and the lesson-author agent produce).
+id: l02
+title: Two classic binary search bugs
+source: notes
+blurb: lo = mid loops forever; lo < hi skips the last cell. Both shown on tiny inputs.
+scenes:
+  - title: "Bug 1: lo = mid"
+    ref: notes
+    elements:
+      code:
+        type: code
+        x: 80
+        y: 160
+        w: 700
+        title: "Buggy version"
+        lines: ["lo = 0;  hi = n - 1", "while lo <= hi:", "    mid = (lo + hi) // 2", "    if a[mid] == x: return mid", "    if a[mid] < x:  lo = mid", "    else:           hi = mid - 1"]
+      arr: {type: cells, x: 960, y: 200, values: [3, 8], cw: 160, ch: 90, labels: [0, 1], title: "a, searching for x = 8"}
+      state: {type: box, x: 960, y: 420, w: 560, h: 120, text: "lo = 0, hi = 1, mid = 0", color: blue, sub: "a[0] = 3 is smaller than 8"}
+      verdict: {type: box, x: 960, y: 580, w: 560, h: 110, text: "Never ends", color: red, sub: "lo stays 0 forever"}
+    beats:
+      - say: Here is binary search with one small change. Can you spot it?
+        show: code
+      - say: When the middle value is too small, this version sets lo to mid, not mid plus one.
+        hl: [code:4]
+        term: [Off by one, A bound that is one position too far or not far enough.]
+      - say: Try it on a list of two numbers, three and eight, looking for eight.
+        show: arr
+        do: [{arr.point: [lo, 0]}, {arr.point: [hi, 1]}]
+      - say: lo is zero and hi is one, so mid is zero. Three is smaller than eight, so lo becomes mid, which is still zero.
+        show: state
+        do: [{arr.point: [mid, 0]}, {arr.mark: [0, yellow]}]
+        hl: [arr:0, code:4]
+      - say: Nothing changed. The next step computes the same mid, and the loop runs forever. With mid plus one, lo would move to one and find eight.
+        show: verdict
+        hl: [verdict]
+  - title: "Bug 2: while lo < hi"
+    ref: notes
+    elements:
+      code:
+        type: code
+        x: 80
+        y: 160
+        w: 700
+        title: "Buggy version"
+        lines: ["lo = 0;  hi = n - 1", "while lo < hi:", "    mid = (lo + hi) // 2", "    if a[mid] == x: return mid", "    if a[mid] < x:  lo = mid + 1", "    else:           hi = mid - 1", "return -1"]
+      arr: {type: cells, x: 960, y: 200, values: [3, 8, 15], cw: 160, ch: 90, labels: [0, 1, 2], title: "a, searching for x = 15"}
+      state: {type: box, x: 960, y: 420, w: 560, h: 120, text: "lo = 2, hi = 2", color: blue, sub: "One cell left, and it holds 15"}
+      verdict: {type: box, x: 960, y: 580, w: 560, h: 110, text: "Returns -1, but 15 is there", color: red, sub: "The last cell is never checked"}
+    beats:
+      - say: The second bug is in the loop test. This version says while lo is less than hi.
+        show: code
+        hl: [code:1]
+      - say: Search for fifteen in three, eight, fifteen. mid is one, eight is too small, so lo becomes two.
+        show: arr
+        do: [{arr.point: [lo, 2]}, {arr.point: [hi, 2]}, {arr.mark: [0, dark]}, {arr.mark: [1, dark]}]
+      - say: Now lo and hi are both two. One cell is left, and it holds the answer.
+        show: state
+        hl: [arr:2]
+      - say: But two is not less than two, so the loop stops before looking, and we return minus one. The test must be lo less than or equal to hi.
+        show: verdict
+        hl: [code:1, verdict]
+checklist:
+  - Spot lo = mid and explain why it can loop forever
+  - Explain why the loop test must be lo <= hi
